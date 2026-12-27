@@ -8,100 +8,129 @@
 <meta name="msvalidate.01" content="2B7BFBAE7D479D9F84FF5D5EDBD79798" />
 <meta name="google-site-verification" content="Bq_Rr9GXUibRFhz_lS8Pdustj9uQNSLv1k60GlYDkpE" />
 <style>
-body{font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:24px 18px;color:#1a1a1a;line-height:1.6}
-h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}
-a{color:#0b5cad}
-.disc{font-size:.85em;background:#f4f1ea;border:1px solid #ddd3bd;padding:10px 14px;border-radius:6px}
-.card{border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin:16px 0}
-.card h3{margin-top:0}
-footer{margin-top:40px;font-size:.85em;color:#555;border-top:1px solid #ddd;padding-top:12px}
+*{box-sizing:border-box}
+:root{--ink:#101828;--muted:#475467;--bg:#f4f6fb;--card:#ffffff;--line:#e4e7ec;--brand:#0f766e;--brand2:#115e59;--accent:#f97316;--accent-d:#ea580c}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:0 auto;padding:28px 20px 40px;color:var(--ink);line-height:1.65;background:var(--bg);font-size:17px}
+body.home{max-width:1120px;padding:0 20px 48px}
+h1,h2,h3{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:2rem;margin:.4em 0 .5em}
+h2{font-size:1.45rem;margin:1.6em 0 .6em}
+a{color:#0f766e;text-decoration:none}
+a:hover{text-decoration:underline}
+body>p:first-child a{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);font-size:1.05rem;letter-spacing:-.01em}
+body>p:first-child a:before{content:"FG";display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#14b8a6);color:#fff;font-size:.8rem;font-weight:900}
+.disc{font-size:.88em;background:#fffbeb;border:1px solid #fde68a;color:#713f12;padding:12px 16px;border-radius:12px}
+.warn{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;padding:12px 16px;border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:18px 0;font-size:.92em;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{background:#101828;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:.85em;letter-spacing:.02em}
+tr:nth-child(even) td{background:#f9fafb}
+a[href*="amazon.com"]{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;margin:4px 0 10px;box-shadow:0 2px 8px rgba(249,115,22,.35)}
+a[href*="amazon.com"]:hover{background:var(--accent-d);text-decoration:none}
+footer{margin-top:44px;font-size:.85em;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.hero{margin:0 -20px 28px;padding:52px 24px 44px;background:radial-gradient(1000px 400px at 15% -10%,#2dd4bf 0,transparent 55%),radial-gradient(800px 380px at 95% 0,#f97316 0,transparent 45%),linear-gradient(135deg,#0b1220,#134e4a);color:#fff;text-align:left}
+.hero-inner{max-width:760px;margin:0 auto}
+.brandmark{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.01em;color:#fff}
+.brandmark .fg{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#f97316;color:#fff;font-size:.85rem}
+.hero h1{color:#fff;font-size:2.9rem;margin:.35em 0 .25em}
+.hero h1 .check{color:#5eead4}
+.hero p.lede{color:#d7dee9;font-size:1.13rem;line-height:1.55;margin:0 0 20px;max-width:640px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+.home .disc{max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:2.2rem}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 1px 3px rgba(16,24,40,.06);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(16,24,40,.12)}
+.card h3{margin:8px 0 6px;font-size:1.06rem}
+.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);font-size:.93rem;margin:0}
+.chip{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.chip.cardio{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.chip.recovery{background:#fdf4ff;color:#a21caf;border-color:#f5d0fe}
+.chip.setup{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.chip.core{background:#fefce8;color:#a16207;border-color:#fde68a}
+.how{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 22px 14px;margin-top:26px}
 </style>
 </head>
-<body>
-<h1>FitGearChecked</h1>
-<p>Sports and fitness gear, checked properly. Every guide on this site is built the same way: we read the maker's own product pages and manuals, compare the published specifications side by side, note the price and the date we checked it, and print the awkward facts other guides leave out, including recalls and safety warnings.</p>
+<body class="home">
+<header class="hero"><div class="hero-inner">
+<span class="brandmark"><span class="fg">FG</span> FitGearChecked</span>
+<h1>Home fitness gear, <span class="check">checked properly.</span></h1>
+<p class="lede">Research-based buying guides built from the makers' own specs, with dated prices and the awkward facts other guides leave out, including recalls and safety warnings.</p>
+<div class="pills"><span class="pill">15 guides</span><span class="pill">Specs from manufacturers</span><span class="pill">Prices dated</span><span class="pill">Recalls printed, not hidden</span><span class="pill">No paid placement</span></div>
+</div></header>
 <p class="disc">Disclosure: some links on this site are affiliate links. If you buy through them, the site may earn a commission at no extra cost to you. Our full disclosure is <a href="disclosure.html">here</a>. We do not accept payment for placement, and no brand sees a guide before it is published.</p>
-
 <h2>Buying guides</h2>
-
-<div class="card">
+<div class="grid">
+<div class="card"><span class="chip cardio">Cardio + Desk</span>
 <h3><a href="best-walking-pads.html">Best Walking Pads and Under-Desk Treadmills (2026)</a></h3>
 <p>The five pads worth shortlisting, compared on belt size, weight capacity, top speed and price, plus the one brand the US safety regulator told owners to stop using in April 2026.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-adjustable-dumbbells.html">Best Adjustable Dumbbells for a Home Gym (2026)</a></h3>
 <p>One pair of dumbbells can replace a whole rack, if the range, the step sizes and the mechanism are right. Includes the recall warning every buyer of the most popular model needs to read first.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip recovery">Recovery</span>
 <h3><a href="best-massage-guns-under-100.html">Best Massage Guns Under $100 (2026)</a></h3>
 <p>Amplitude and stall force are the two numbers that decide whether a massage gun works. Three of the four picks here publish both, which is rarer than it should be.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-weight-benches.html">Best Weight Benches for Home Gyms (2026)</a></h3>
 <p>Capacity is a combined figure, user plus load, and most listings hide that. Five benches compared on positions, footprint and what the capacity number really covers.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-doorway-pull-up-bars.html">Best Doorway Pull-Up Bars (2026)</a></h3>
 <p>The bar rarely fails, the door trim does. Five bars compared on fit range, grip options and the frame requirements each maker actually states.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-kettlebells.html">Best Kettlebells, Adjustable and Fixed (2026)</a></h3>
 <p>Handle diameter and window size decide whether a bell is usable. Adjustable and fixed picks compared on steps, materials and price per pound.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-resistance-bands.html">Best Resistance Bands Sets (2026)</a></h3>
 <p>Band pound figures are not standardised across brands, so this guide compares materials and failure modes instead: latex, fabric and flat clinic bands.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip recovery">Recovery</span>
 <h3><a href="best-foam-rollers.html">Best Foam Rollers and Vibrating Foam Rollers (2026)</a></h3>
 <p>Density and core construction decide how a roller feels and how long it lasts. Solid, hollow-core and vibrating picks compared.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip recovery">Mobility</span>
 <h3><a href="best-yoga-mats.html">Best Yoga Mats, Thick, for Home Workouts (2026)</a></h3>
 <p>Thick helps knees and hurts balance. Five mats compared on thickness, material and grip, with the latex warning natural rubber mats carry.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip cardio">Cardio</span>
 <h3><a href="best-jump-ropes.html">Best Jump Ropes, Speed and Weighted (2026)</a></h3>
 <p>Cable weight and bearing quality decide the rope. Speed, custom and weighted picks compared, plus why concrete destroys cables.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-ankle-wrist-weights.html">Best Ankle and Wrist Weights (2026)</a></h3>
 <p>Adjustable versus fixed, per cuff versus per pair. Five picks with the joint caution stated up front: slow, controlled work only.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip setup">Home Gym Setup</span>
 <h3><a href="best-home-gym-flooring.html">Best Home Gym Flooring Mats (2026)</a></h3>
 <p>Thickness is a ladder: general exercise, heavy lifting, then repeated drops. Rubber, tile and foam picks compared on thickness and cost per square foot.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip setup">Tech</span>
 <h3><a href="best-budget-fitness-trackers.html">Best Budget Fitness Trackers for Walking and Steps (2026)</a></h3>
 <p>Battery life, GPS type and phone compatibility are the three specs that matter under $100. Step counts vary, and no budget tracker is medical grade.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip ">Strength</span>
 <h3><a href="best-suspension-trainers.html">Best Suspension Trainers (2026)</a></h3>
 <p>TRX and the alternatives compared on anchors, straps and published load ratings, with a door-anchor safety box before the picks.</p>
 </div>
-
-<div class="card">
+<div class="card"><span class="chip core">Core</span>
 <h3><a href="best-core-sliders-ab-wheels.html">Best Core Sliders, Ab Wheels and Balance Boards (2026)</a></h3>
 <p>Three small tools, one guide: sliders for floors and carpet, ab wheels with a form caution, and balance boards compared on published capacity.</p>
 </div>
-
+</div>
+<div class="how">
 <h2>How we pick</h2>
 <p>We compare published specifications from the manufacturers themselves, warranty terms, and consistent patterns across owner reviews. Where a figure comes from the brand rather than independent testing, the guide says so. Prices change constantly; every price on this site carries the date it was checked, and the listing you buy from is the price that counts.</p>
-
+</div>
 <footer>
 <p>FitGearChecked. Research-based guides; we are not medical or fitness professionals, and nothing here is training advice. <a href="disclosure.html">Affiliate disclosure</a>.</p>
 </footer>
